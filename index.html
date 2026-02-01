@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Leesa ❤️</title>
+    <style>
+        body {
+            background-color: #ffebee;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: fixed; /* Taaki mobile pe scroll bilkul na ho */
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 350px;
+            z-index: 10;
+        }
+        img { width: 140px; border-radius: 10px; margin-bottom: 15px; }
+        h1 { color: #d81b60; font-size: 20px; margin-bottom: 20px; }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        #noBtn {
+            background-color: #eeeeee;
+            color: #333;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            position: relative; /* Start position */
+            z-index: 1000;
+            touch-action: none; /* Mobile touch conflict rokne ke liye */
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG52ZzZueXpueG52ZzZueXpueG52ZzZueXpueG52ZzZueSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif">
+        <h1>Leesa, will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="success-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHpueG52ZzZueXpueG52ZzZueXpueG52ZzZueXpueG52ZzZueSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif">
+        <h1>YAYYY! ❤️ Knew you'd say yes,zaina!</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        function moveButton(e) {
+            // Click/Touch ko block karein
+            if(e) e.preventDefault();
+
+            noBtn.style.position = "fixed"; 
+            
+            // Screen ki asli available jagah
+            const padding = 30; // Screen ke edge se door rehne ke liye margin
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            // Nayi random position (Safe zone ke andar)
+            const newX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const newY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+            noBtn.style.left = newX + "px";
+            noBtn.style.top = newY + "px";
+        }
+
+        // Mouse hover ke liye
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Mobile touch ke liye (Dono events zaroori hain)
+        noBtn.addEventListener('touchstart', moveButton);
+        noBtn.addEventListener('click', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('main-box').classList.add('hidden');
+            document.getElementById('success-box').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
